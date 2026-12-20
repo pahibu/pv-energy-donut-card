@@ -11,6 +11,7 @@ export interface HomeAssistant {
     number_format?: string;
   };
   callWS?<T>(message: Record<string, unknown>): Promise<T>;
+  fetchWithAuth?(url: string, init?: RequestInit): Promise<Response>;
 }
 
 export interface LovelaceCardEditor extends HTMLElement {
