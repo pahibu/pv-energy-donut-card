@@ -65,6 +65,23 @@ The GitHub Actions workflow in `.github/workflows/visual.yml` runs these checks 
 > [!NOTE]
 > Visual snapshots can differ slightly between platforms, especially between macOS and Ubuntu-based GitHub runners because of font rendering and browser rasterization differences. Treat the GitHub Actions run on Linux as the authoritative reference for CI, and update committed golden images to match that environment when needed.
 
+Even with unchanged application code, differences in installed fonts, font metrics,
+and anti-aliasing can change text dimensions and pixels, causing local comparisons
+against the Linux reference images to fail.
+
+For local regression checks, generate local golden images from the unchanged application bundle with
+`npm run test:visual:update`. Then apply the application changes, rebuild, and run
+`npm run test:visual` against those local references using the same browser.
+Restore the committed golden images afterwards; do not commit local font-rendering
+differences. When checking dependency updates retrospectively, use the bundle from
+the base commit to generate the local references before testing the updated bundle.
+
+For expected visual changes, review the failing GitHub Actions run and download
+its `visual-diff-images` artifact. Use the reviewed screenshots from
+`tests/visual/actual/` in that artifact to replace the corresponding images in
+`tests/visual/golden/`, then commit those updated golden images and rerun CI.
+Use the actual screenshots, not the diff images or locally generated references.
+
 To regenerate the documentation screenshots for the English and German README variants:
 
 ```bash
