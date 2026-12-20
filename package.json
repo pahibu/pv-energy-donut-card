@@ -1,6 +1,6 @@
 {
   "name": "pv-energy-donut-card",
-  "version": "1.2.0-rc.1",
+  "version": "1.2.0",
   "description": "A Home Assistant custom card for photovoltaic production and consumption donut charts.",
   "type": "module",
   "main": "dist/pv-energy-donut-card.js",
