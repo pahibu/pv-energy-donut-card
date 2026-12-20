@@ -23,6 +23,11 @@ jobs:
           node-version: 24
           cache: npm
 
+      - name: Validate release version
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: npm run check:version -- --tag "$RELEASE_TAG"
+
       - name: Install dependencies
         run: npm ci
 
