@@ -20,6 +20,15 @@
 
 ## Git Commit Guidelines
 
+- Use short English imperative titles, following recent commits: `Fix ...`,
+  `Add ...`, `Update ...`. Lead with the main change; Conventional Commit prefixes
+  are not required. Let GitHub append the PR number when merging.
+- Describe what changes and why. Add only details needed to review the change.
+  Do not repeat the title or report unit tests, visual tests, builds, or other
+  results already visible in GitHub Actions. Green CI is a merge prerequisite.
+- Mention manual/live checks only when they add information beyond CI, especially
+  outstanding checks. Link the issue once; use `Closes #...` only when it is fully
+  addressed.
 - Preserve the configured Git author identity.
 - Do not add AI assistants as commit authors or co-authors.
 - Do not add AI-related `Co-authored-by` trailers.
@@ -37,3 +46,15 @@
   CI artifact screenshots to update committed references.
 - When finishing a task, report the changes and validation results. Explicitly
   identify any outstanding live or manual tests; do not describe them as passed.
+
+## Issues and Release Notes
+
+- Use the bug, feature, or maintenance template when it helps; free-form issues
+  remain available. Request only information needed to understand or reproduce
+  the problem. Never include tokens, credentials, or private entity data.
+- Reuse `bug`, `enhancement`, `dependencies`, and `documentation` labels on PRs
+  where applicable. These group generated release notes; unlabeled PRs remain
+  included under Other changes. No custom issue types or mandatory labels are
+  needed for this repository.
+- Generate release notes in GitHub and edit them into concise user-facing text
+  before publication. Group dependency updates instead of repeating every bump.
