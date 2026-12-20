@@ -12,9 +12,15 @@ A polished Home Assistant Lovelace custom card for photovoltaic energy dashboard
 
 `pv-energy-donut-card` renders one or two responsive donut charts for PV production and consumption breakdowns, with large percentage callouts, connector lines, and clear center totals.
 
+<!-- ha-marketplace:exclude-start -->
+
 ## 📦 Installation
 
-### HACS
+### Marketplace (Home Assistant 2026.11+)
+
+Open **Settings → Marketplace**, search for `PV Energy Donut Card`, and install the card. Home Assistant migrates existing HACS installations; you do not need to reinstall the card.
+
+### HACS (Home Assistant 2026.10 and earlier)
 
 PV Energy Donut Card is available in [HACS](https://www.hacs.xyz/) (Home Assistant Community Store).
 
@@ -52,6 +58,14 @@ config/www/pv-energy-donut-card/pv-energy-donut-card.js
 url: /local/pv-energy-donut-card/pv-energy-donut-card.js
 type: module
 ```
+
+### Updates
+
+On Home Assistant 2026.11 and later, install updates through **Settings → Updates** or the Marketplace; use HACS on older versions. For manual installations, replace the JavaScript file at its existing location. Reload the browser afterwards. If the old version persists, clear the browser cache or add a version parameter such as `?v=2` to a manually managed resource. Keep existing YAML configurations and resource URLs, and avoid registering the card twice.
+
+If you created the `www` directory for the first time, restart Home Assistant once. Manage resources under **Settings → Dashboards → ⋮ → Resources**, using **JavaScript module**.
+
+<!-- ha-marketplace:exclude-end -->
 
 ## ⚡ Features
 

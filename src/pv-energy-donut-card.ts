@@ -868,9 +868,10 @@ export class PvEnergyDonutCard extends LitElement implements LovelaceCard {
       minimal_response: "",
       no_attributes: ""
     });
-    const response = await fetch(`/api/history/period/${encodeURIComponent(start.toISOString())}?${query.toString()}`, {
-      credentials: "same-origin"
-    });
+    const historyUrl = `/api/history/period/${encodeURIComponent(start.toISOString())}?${query.toString()}`;
+    const response = this.hass?.fetchWithAuth
+      ? await this.hass.fetchWithAuth(historyUrl)
+      : await fetch(historyUrl, { credentials: "same-origin" });
 
     if (!response.ok) {
       throw new Error(formatHistoryRequestFailed(response.status, this.hass?.locale?.language));
