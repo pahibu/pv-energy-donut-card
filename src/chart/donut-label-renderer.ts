@@ -140,7 +140,7 @@ const resolveDatasetColor = (
 const resolveNormalSegmentColor = (segmentColor: string): string => {
   try {
     const segment = color(segmentColor);
-    return segment.valid ? segment.rgbString() : segmentColor;
+    return segment.valid ? (segment.rgbString() ?? segmentColor) : segmentColor;
   } catch {
     return segmentColor;
   }
